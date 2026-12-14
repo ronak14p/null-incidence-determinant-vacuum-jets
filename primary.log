@@ -1,0 +1,17 @@
+degree 2 rank 100 rows 120
+degree 3 rank 200 rows 228
+degree 4 rank 350 rows 394
+degree 5 rank 560 rows 632
+degree 6 rank 840 rows 956
+terms 492
+I J Delta 9 0 729 gradients [['18', '0', '0', '0'], ['0', '-27/5', '0', '0']]
+I J Delta 18 0 5832 gradients [['0', '0', '0', '18'], ['0', '0', '-54/5', '0']]
+Killing determinant -472392/25
+degree 2 rank 100 rows 120
+degree 3 rank 200 rows 228
+degree 4 rank 350 rows 394
+degree 2 rank 100 rows 120
+degree 3 rank 200 rows 228
+degree 4 rank 350 rows 394
+all 25 quartic basis pairs passed
+PASS 321 checks, rejected 15 ['connection sign', 'differential Bianchi', 'cyclic curvature', 'repeated roots 1', 'repeated roots 2', 'gradient collapse', 'rational helicity swap', 'row corruption', 'rank one first row', 'optical trace', 'graph diagonal deletion', 'chirality sign', 'chart weight', 'no quartic metric', 'delete only polarization']

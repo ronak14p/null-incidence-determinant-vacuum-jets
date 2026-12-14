@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title{Two rows of a null incidence determinant\\ determine generic vacuum metric jets}
+\author{Ronak Patel \\ Avon Labs}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a spin frame at a point of complex four-dimensional vacuum gravity.
+Record along each null generator the tangent planes to the skies of its
+successive points, in the contact space of that ray. In the affine Jacobi
+splitting these are graphs of a symmetric bilinear form. We give a
+polynomial inverse from two free series on the central sky to all orders
+of the normal metric. Generically just the cubic and quartic rows of the
+scalar determinant of graph differences suffice, up to a single
+reciprocal scaling. For a metric jet of degree $N\ge3$ the total
+determinant degree $N+5$ is sharp. We compute the full first mixed
+metric tensor and its Ricci defect under deletion. A rational example
+through degree six has two type I Weyl spinors and excludes local Killing
+fields. Every finite output has an analytic realization. No convergence
+of the infinite inverse is assumed.
+\end{abstract}
+
+\section{The question and the data}
+The nonlinear graviton construction \cite{pen} treats one chirality.
+The space of complex null geodesics \cite{lebrun} makes it possible to
+ask a two-sided inverse question. How little information on the
+\emph{single sky of one point} determines a vacuum metric jet? We use
+infinitesimal incidence with other skies along the rays. The marking
+includes affine scale and the horizontal Jacobi splitting. In
+particular the input has more structure than a bare contact manifold.
+
+There are important precedents. Penrose's exact fields in the
+Einstein jet coordinates of Anderson and Torre \cite{at} already give
+free spinorial curvature data. The Jacobi interpretation of tangent
+skies, the geometry of Jacobi curves \cite{jac}, and projective
+correspondences using optical equations such as \cite{ist} motivate the
+choice of measurements. We focus on the specific two-row inverse, its
+sharp loss of degrees, and a tensor coefficient of its nonlinear lift.
+We give a self-contained jet argument. The argument uses the Jacobi equation directly and leaves the holomorphic
+deformation problem for a three-dimensional twistor space open.
+
+Let $V=\C^2\otimes\C^2$, ordered $00',01',10',11'$, with
+$\eta(x,x)=2(x^0x^3-x^1x^2)$. Work with normal metrics
+\[
+ g=\eta+\sum_{n\ge2}h_n,\qquad h_n(x)x=0,\qquad h_n\text{ homogeneous of degree }n .
+\]
+The marked frame is fixed throughout. At finite degree $N$, vacuum
+means $\Ric=0$ through degree $N-2$. Our curvature sign is
+$R^a{}_{bij}=\partial_i\Gamma^a_{jb}-\partial_j\Gamma^a_{ib}
++[\Gamma_i,\Gamma_j]^a{}_b$, with $\Ric_{bj}=R^i{}_{bij}$.
+On the affine patch of the sky $\mathbb P^1\times\mathbb P^1$ use
+\[
+ k=(1,v,u,uv),\qquad e=(0,1,0,u),\qquad f=-(0,0,1,v).
+\]
+The classes of $e,f$ frame $k^\perp/\C k$ with pairing
+$Q=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Write $M^*=QM^{\mathsf T}Q$. All screens along $tk$ are
+parallel identified with the initial screen.
+
+At the null geodesic $[k]$ the contact space is the space of transverse
+Jacobi solutions. Indeed differentiating a null geodesic variation gives
+a Jacobi field $Y$ with $\pair{Y'}{k}=0$. The contact condition is
+$\pair{Y}{k}=0$ and changing affine origin and speed removes the two
+longitudinal solutions. Conversely such initial values are tangent to
+null initial data. The Wronskian is the reduced symplectic pairing
+(up to overall scale), by writing the canonical two-form on initial
+position and covariant momentum variations. Varying the ray through the
+point at parameter $t$ imposes $Y(t)=0$ on the screen. Thus the
+tangent sky there is Lagrangian.
+
+Write $Y=A(t)y+B(t)z$ for initial position and velocity $(y,z)$.
+Both matrices solve $Y''+KY=0$ with
+$\pair{w}{Kz}=R(w,k,z,k)$, and
+$(A,A',B,B')(0)=(\id,0,0,\id)$. The tangent sky is
+$y=-S(t)z$ with $S=A^{-1}B$. In particular $S^*=S$.
+Write
+\begin{equation}\label{graph}
+ S(t)=tT(t),\qquad T=\id+\sum_{n\ge2}t^n
+ \begin{pmatrix}d_n&b_n\\a_n&d_n\end{pmatrix}.
+\end{equation}
+The scalar used below is
+\begin{equation}\label{delta}
+ D(s,t)=\det(S(t)-S(s)).
+\end{equation}
+It measures the incidence of two tangent planes in this splitting.
+It is a framed graph determinant, with no assertion of invariance
+under arbitrary contact coordinate changes.
+
+\begin{theorem}[Free graph data]\label{free}
+For each $2\le n\le N$ prescribe independently
+\[
+ (a_n,b_n)\in H^0(\calO(n+2,n-2))\oplus H^0(\calO(n-2,n+2)).
+\]
+There is exactly one marked normal vacuum jet of degree $N$ producing
+these off-diagonal coefficients. The inverse uses polynomial operations
+and fixed linear systems, commutes with truncation and induces a
+bijection on formal limits. Every finite jet so obtained extends to a
+local holomorphic vacuum metric, without uniqueness of that extension.
+\end{theorem}
+
+\section{From Lagrangian graphs to normal tensors}
+Define $H$ by $QH=(g(tk)(w_i,w_j))_{ij}$ where $(w_1,w_2)=(e,f)$
+are constant normal-coordinate vectors. The exponential variation
+gives $H=B^*B/t^2$. The Wronskians $A^*B'-A'^*B=\id$ and
+$A^*A'=A'^*A$ imply $S'=(A^*A)^{-1}$, whence
+\begin{equation}\label{transform}
+ H=T(T+tT')^{-1}T,\qquad
+ H^{-1}=(1-E)T^{-1},\qquad E=t\partial_t .
+\end{equation}
+The second identity follows by differentiating $S^{-1}$, with no
+commutativity assumption. The absent degree-one term fixes the kernel
+of $1-E$. Thus either series determines the other and
+$H_n=(1-n)T_n$ plus terms of lower indices, using subscripts for
+coefficients.
+
+The two off-diagonal entries of $H_n$ are $h_n(k)(e,e)$ and
+$h_n(k)(f,f)$ in lower-left and upper-right order. Their degrees are
+as in Theorem~\ref{free}. For example the first has $u$ degree at most
+$n+2$. The replacement $e'=(1,0,u,0)=k-ve$ gives
+$h_n(k)(e',e')=v^2h_n(k)(e,e)$, so its $v$ degree is at most $n-2$.
+The same replacements bound each degree of the diagonal by $n$.
+These are the transition rules in the reciprocal charts, equivalently
+the coefficients are bihomogenized to the indicated weights. Matrix
+products add degrees with the column and row shifts cancelling. This
+proves the asserted weights also for $T$.
+
+The missing diagonal can be recovered without differentiating across
+rays. Put $L=H^{-1}EH$. Then
+\begin{equation}\label{opt}
+ -t^2\Ric(k,k)=\tfrac12(E+1)\tr L+\tfrac14\tr(L^2).
+\end{equation}
+Indeed $B'B^{-1}$ is self-adjoint by its Wronskian, and conjugate to
+$t^{-1}(\id+L/2)$ by $B$. Apply the trace to its Riccati equation.
+In degree $n$ the coefficient of $d_n$ on the right is
+$n(n+1)(1-n)$, nonzero. This determines $d_n$ successively.
+In particular $d_2=d_3=0$. The following lemma shows why no extra
+transverse compatibility test on the free sections is necessary.
+
+\begin{lemma}[Homogeneous lift]\label{lift}
+Let $U_n$ be the space of radial symmetric two-tensors of degree $n$,
+and $Z_m$ the divergence-free symmetric two-tensors of degree $m$
+for $\eta$. Let $G'$ denote the flat linearized Einstein tensor.
+For $n\ge2$ the map
+\[
+ h\longmapsto\big(G'h,\ h(k)(e,e),\ h(k)(f,f)\big)
+\]
+is an isomorphism from $U_n$ to $Z_{n-2}$ plus the two spaces of
+sections in Theorem~\ref{free}.
+\end{lemma}
+\begin{proof}
+Set $p_j=\binom{j+3}{3}$ for $j\ge0$ and zero otherwise.
+The map $h\mapsto hx$ onto covectors $F$ of degree $n+1$ has right
+inverse
+\[
+ h_{ij}=\frac{\partial_i F_j+\partial_j F_i}{n}
+ -\frac{\partial_i\partial_j(x^rF_r)}{n(n+1)}.
+\]
+Divergence onto degree $m-1$ covectors is surjective as its polynomial
+transpose under the factorial pairing is symmetrized multiplication
+by the raised variable, which is injective. The linearized contracted
+Bianchi identity gives the required range. The dimension difference
+\[
+ (10p_n-4p_{n+1})-(10p_{n-2}-4p_{n-3})=2(n+3)(n-1)
+\]
+is the dimension of the sections.
+
+For injectivity let all outputs vanish. The linearized curvature $W$
+is Ricci-free and satisfies flat differential Bianchi. In spinor
+notation its two terms are
+$\psi_{ABCD}\epsilon_{A'B'}\epsilon_{C'D'}$ and the primed analogue.
+This decomposition follows by splitting each skew pair as
+$\Sym^2\C^2\oplus\Sym^2\C^2$ using the alternating forms. Pair
+symmetry and removal of traces leave the symmetric fourth powers.
+Divergence of $W$ is zero. Projecting its last pair onto either
+summand gives $\partial^{AA'}\psi_{ABCD}=0$ and its primed analogue.
+In the degree $n-2$ Taylor tensor this annihilates the alternating
+contraction of each unprimed derivative slot with a field slot.
+Thus those slots are all symmetric, since in dimension two the
+alternating part is precisely this contraction. Commutation of
+derivative pairs now makes the primed derivative slots symmetric too.
+The analogous statement holds with primes interchanged.
+
+Twice differentiating the radial condition in the flat curvature
+formula gives
+\begin{equation}\label{radial}
+ W_{ibjd}(x)x^bx^d=-\tfrac12 n(n+1)h_{ij}(x).
+\end{equation}
+In fact the two cross derivatives each contribute $-(n-1)h_{ij}$
+inside twice the curvature, the other two contribute
+$-2h_{ij}$ and $-n(n-1)h_{ij}$. Contracting at $k$ with $e,e$
+selects precisely the bihomogeneous evaluation of the first symmetric
+spinor tensor, since $e$ shares its unprimed factor with $k$ and the
+primed alternating pairing squares to one. The $f,f$ contraction
+selects the other. Both tensors vanish by polarization. Equation
+\eqref{radial} then gives $h=0$.
+\end{proof}
+
+\begin{proof}[Formal part of Theorem~\ref{free}]
+Given the lower degrees, compute $H_n$ from \eqref{opt} and
+\eqref{transform}. Take the negative degree $n-2$ Einstein tensor of
+the partial metric as first input to Lemma~\ref{lift}. It is flat
+divergence-free since all lower residuals vanish and the full
+contracted Bianchi identity holds off shell. Use the two off-diagonal
+entries of $H_n$ as remaining inputs. Adding the solution cancels the
+Einstein tensor at this degree since its highest unknown enters only
+by $G'$. The actual diagonal is then forced by \eqref{opt}.
+Equivalently solve with the trace-reversed right side for linearized
+Ricci. All steps are triangular and give both uniqueness and
+existence. This is a construction in every degree, independent of
+the numerical rank tests below.
+\end{proof}
+
+\section{Compression to two scalar rows}
+Write $A_0=a_2$, $B_0=b_2$, $C=a_3$, $F=b_3$ (distinct from the
+Jacobi matrices). For nonzero $A_0,B_0$ impose the open condition
+\begin{equation}\label{generic}
+ (A_0 F/B_0,\ B_0 C/A_0)
+ \quad\text{is not a pair of regular sections of the required weights.}
+\end{equation}
+Divisibility here and below is homogeneous, including at infinity.
+Equivalently at least one of $B_0\mid F$, $A_0\mid C$ fails, since
+$A_0,B_0$ have disjoint variable sets. The excluded divisibility
+conditions are closed on the nonzero locus by the constant ranks of
+multiplication on fixed section spaces. The example below shows this
+open set meets the two-sided type I locus.
+
+\begin{theorem}[Sharp scalar inverse]\label{scalar}
+For $N\ge3$ under \eqref{generic}, the entries
+\[
+ [s^i t^j]D,\qquad i=3,4,\qquad 3\le j\le N+1
+\]
+determine the degree $N$ vacuum jet modulo the action
+$(a_n,b_n)\mapsto(\lambda a_n,\lambda^{-1}b_n)$ of a single
+$\lambda\in\C^\times$. All of $D$ is invariant under this action.
+Fixing one nonzero coefficient of $a_2$ removes the ambiguity.
+Even knowing every coefficient of $D$ through total degree $N+4$
+generically fails to determine that orbit.
+\end{theorem}
+\begin{proof}
+For $i,j\ge2$ put $M_{ij}=[s^{i+1}t^{j+1}]D$. Direct expansion gives
+\[
+ M_{ij}=a_i b_j+b_i a_j-2d_i d_j .
+\]
+The diagonal term drops out for $i=2,3$. First
+$M_{22}/2=A_0B_0$ determines the two quartics up to the claimed
+scale by rank-one factorization in the two sets of variables. The
+unordered pair $B_0 C,A_0 F$ has sum $M_{23}$ and product
+$A_0 B_0 M_{33}/2$. Factor the resulting quadratic over the function
+field in one affine chart. Its two roots are distinct by
+\eqref{generic}, and that same condition makes exactly one ordering
+regular after division. For all remaining columns solve
+\[
+ \begin{pmatrix}B_0&A_0\\F&C\end{pmatrix}
+ \binom{a_j}{b_j}=\binom{M_{2j}}{M_{3j}} .
+\]
+The determinant is nonzero in the function field. Divisibility tests
+recover regular sections even across its zero divisor. For candidate
+rows a range test is to require symmetry on their overlap, the
+factorizations, regularity, and equality after substitution. Sufficiency
+then follows from Theorem~\ref{free}. Reciprocal scaling acts on the
+graphs by constant diagonal conjugation, preserving \eqref{opt} and
+\eqref{delta}. This proves the exact ambiguity.
+
+For sharpness change only $(a_N,b_N)$ by
+$(A_0 P,-B_0 P)$ for a nonzero section $P$ of weight $(N-2,N-2)$.
+If $N=3$ take a generic multiple to retain \eqref{generic}. The
+leading quartics fix the scaling. Assign weight $n$ to entries of
+$T_n$. The diagonal recursion is homogeneous in these weights,
+invariant under reciprocal scaling and symmetric under exchanging the
+two entries (conjugate by $Q$). It is pointwise in the ray and uses
+no angular derivatives. Hence the first possible change in $d_j$ is
+at $j=N+2$, where it is a multiple of
+$B_0\delta a_N+A_0\delta b_N=0$. This uses $N>2$, so two changed
+factors have larger weight. The same holds for $\det T$. In the
+mixed terms of $D$ through total degree $N+4$, an altered
+off-diagonal coefficient can pair only with index two and that same
+sum vanishes. The linear-in-$s$ or linear-in-$t$ terms use only
+$d_j$ with $j\le N+2$. The pure terms use only $\det T$ through
+weight $N+2$. Thus the full scalar truncation agrees while the
+orbits differ. Arbitrary higher extensions exist by Theorem~\ref{free}.
+\end{proof}
+
+\section{The first mixed tensor}
+For this section write $A=h_2(k)(e,e)=-a_2$,
+$B=h_2(k)(f,f)=-b_2$. These are proportional to the two Weyl
+quartics. Put $q=\eta(x,x)$ and let $\Phi$ be the harmonic quartic
+whose restriction to $k$ is $AB$. Explicitly, polarize the two
+binary quartics and contract their symmetric fourth powers with
+four copies of $x^{AA'}$. Alternating contractions vanish, proving
+harmonicity. This lift is unique by polarization of the trace-free
+symmetric tensor. Write $x_i=\eta_{ij}x^j$.
+
+\begin{theorem}[Mixed polarization]\label{mix}
+Hold the higher free graph coefficients fixed. The component of
+$h_4$ bilinear in $A,B$ is
+\begin{equation}\label{pol}
+ P_{ij}=\tfrac25\eta_{ij}\Phi
+ -\tfrac1{10}(x_i\partial_j\Phi+x_j\partial_i\Phi)
+ +\tfrac1{30}q\partial_i\partial_j\Phi .
+\end{equation}
+Deleting $P$ alone leaves degree-two Ricci
+$\tfrac23\partial_i\partial_j\Phi$. It is nonzero whenever both
+quartics are nonzero. The first mixed graph diagonal is
+$d_4=6AB/5$.
+\end{theorem}
+\begin{proof}
+Write $H_2=X$ with zero diagonal, so $X^2=AB\id$. If $H_4$ has
+diagonal $r$, then $L_2=2X$ and $L_4=4H_4-2X^2$.
+Equation \eqref{opt} gives $20r-8AB=0$.
+Equation \eqref{transform} gives $r=4AB-3d_4$.
+In particular this is also the mixed term for data specified directly
+by the two off-diagonal entries of $H$.
+
+The lift is equivariant for the two spin groups, by uniqueness and
+the intrinsic screen construction. The mixed input is the irreducible
+tensor product of the two fourth powers. To see all possible outputs,
+it suffices to use decomposable fourth powers spanning both factors,
+so $\Phi=(\ell\cdot x)^4$ with $\ell$ null. Invariant contractions
+use alternating forms in each spin space (the first fundamental
+theorem for $\mathrm{SL}_2$). More explicitly, evaluate the output
+on two copies of a test vector $y$. There are four copies of each
+fixed spinor and six vector slots $x,x,x,x,y,y$. In each spin space
+the fixed spinors cannot pair with one another, leaving just one
+bracket between vector slots. Equivalently, by the orthogonal
+invariant theorem applied to the three vectors $\ell,x,y$, only
+pairings occur, since a volume contraction repeats a vector.
+For this last formulation the map on null powers extends equivariantly
+to arbitrary $\ell$ by projecting $\ell^{\otimes4}$ to its trace-free
+part. With $\ell^2=0$, the three scalar possibilities are
+\[
+ y^2(\ell\cdot x)^4,\quad
+ (x\cdot y)(\ell\cdot y)(\ell\cdot x)^3,\quad
+ q(\ell\cdot y)^2(\ell\cdot x)^2 .
+\]
+Thus the three tensor types in \eqref{pol} suffice. Their coefficients
+$\alpha,\beta,\gamma$ obey $\alpha+4\beta=\beta+3\gamma=0$
+by radial gauge. The screen pairing at $k$ gives $\alpha=2/5$.
+
+For a direct check of the defect, $\tr_\eta P=4\Phi/5$,
+$\partial^iP_{ij}=-\partial_j\Phi/5$ and
+$\Box P_{ij}=2\partial_i\partial_j\Phi/15$.
+Substitution in twice linearized Ricci,
+$2\partial_{(i}(\operatorname{div}P)_{j)}
+-\Box P_{ij}-\partial_i\partial_j\tr P$, gives
+$\Ric'(P)=-2\partial_i\partial_j\Phi/3$.
+Higher powers of the change cannot enter in degree two.
+\end{proof}
+
+\section{Analytic realization at each finite order}
+\begin{proof}[Completion of Theorem~\ref{free}]
+Choose any formal extension and pass by formal geodesic flow to
+Gaussian coordinates $\dd\tau^2+h_{ij}\dd y^i\dd y^j$ around a
+noncharacteristic hypersurface through the vertex. Take spatial
+coordinates with $h(0)=\id$ over $\C$. Set $K=\partial_\tau h/2$ in
+this paragraph. The constraints on $\tau=0$ are
+\[
+ R(h)-(\tr_h K)^2+|K|_h^2=0,\qquad
+ \nabla^jK_{ij}-\partial_i\tr_h K=0 .
+\]
+They admit analytic completion of arbitrarily large finite truncations
+of this formal data. Here are details to avoid inferring convergence
+from formal integrability. Use $y^1$ as Cauchy variable and solve for
+$\partial_1^2 h_{22}$ and $\partial_1(K_{22},K_{12},K_{13})$.
+At the vertex the scalar curvature symbol
+$\partial_i\partial_j h_{ij}-\partial_i\partial_i h_{jj}$ has
+coefficient $-1$ on that second derivative. The momentum block is
+$\operatorname{diag}(-1,1,1)$. No second derivatives of $h$ occur
+in momentum and no derivatives of $K$ in the scalar constraint.
+Use the other components as prescribed analytic functions. Adjoining
+the first derivatives of $h_{22}$ reduces to first-order
+Cauchy--Kowalevski form by commuting tangential derivatives with
+$\partial_1$. Consistency of the tangential derivative variables
+propagates by that same equation.
+
+Choose polynomial truncations of the prescribed functions and the
+Cauchy traces of the unknowns from the formal solution. The analytic
+constraint solution matches to any preassigned finite order if those
+truncations are sufficiently long, because each finite Taylor
+coefficient uses finitely many input coefficients by the Cauchy
+recursion. Now solve $\Ric_{ij}=0$ in the spatial block for
+$\partial_\tau^2 h_{ij}$ (coefficient $-1/2$). The remaining
+Einstein components $G_{\tau\tau},G_{\tau i}$ satisfy a homogeneous
+first-order analytic system by contracted Bianchi, since
+$G_{ij}=-h_{ij}G_{\tau\tau}$ on that evolution. The normal principal
+block is the identity. Their initial values vanish by the constraints,
+so uniqueness gives vacuum. Returning to marked normal coordinates
+again uses only finitely many input coefficients for each requested
+order. This proves finite realization and gives no uniform radius as
+the order increases.
+\end{proof}
+
+\section{A checkable example without isometries connected to the identity}
+Prescribe the off-diagonal entries of $H$ in lower-left,
+upper-right order by
+\[
+ \begin{aligned}
+ H_{21}&=t^2(1+u^4)+t^3(1+u^2v),\\
+ H_{12}&=t^2(1+2v^4)+t^3u(v^5+v^2).
+ \end{aligned}
+\]
+Here the subscripts are matrix positions. Set the free entries in
+degrees four through six to zero. This input is equivalent to free
+graph data by \eqref{transform} and \eqref{opt}, or directly by
+Lemma~\ref{lift}. In particular $a_2=-(1+u^4)$,
+$b_2=-(1+2v^4)$ and the next graph coefficients are $-1/2$ times
+the two cubic coefficients. Neither required divisibility for the
+reflected branch holds. For this example
+\[
+ \Phi=(x^0)^4+2(x^1)^4+(x^2)^4+2(x^3)^4.
+\]
+Deleting \eqref{pol} gives
+$[t^2]\Ric_{tk}(k,k)=8(1+u^4)(1+2v^4)$.
+
+For a quartic with coefficients $(p,4q,6r,4s,t)$ in increasing
+order put $I=pt-4qs+3r^2$ and
+$J=prt+2qrs-ps^2-tq^2-r^3$.
+By \eqref{radial} the Weyl quartics at the origin are
+$-3(1+u^4)$ and $-3(1+2v^4)$.
+Thus $(I,J,I^3-27J^2)$ are $(9,0,729)$ and $(18,0,5832)$.
+Both spinors have four simple principal directions. Direct
+differentiation gives
+\[
+ \frac{\partial(I_+,J_+,I_-,J_-)}{\partial(x^0,x^1,x^2,x^3)}
+ =
+ \begin{pmatrix}
+ 18&0&0&0\\0&-27/5&0&0\\0&0&0&18\\0&0&-54/5&0
+ \end{pmatrix},\qquad
+ \det=-472392/25 .
+\]
+For example, the first directional derivatives of the Weyl quartics
+along the corresponding $k$ are $-6$ times the prescribed cubic
+entries by \eqref{radial}. Polarizing the first in its five unprimed
+and one primed indices, and the second in the reverse degrees,
+recovers all four derivatives. These are ordinary derivatives in the
+marked frame at the vertex because the connection vanishes there.
+A Killing field annihilates all four scalars. Independence persists
+on an open neighborhood, so every such field vanishes there.
+Consequently each analytic realization is locally of two-sided
+type I and has zero local Killing algebra after shrinking.
+
+\subsection*{Exact computation}
+Two accompanying programs construct the same upper triangle of the
+metric, with 492 nonzero monomial coefficients including constants.
+One solves the radial, cone and coordinate Ricci rows by rational
+elimination. The successive column ranks are $100,200,350,560,840$.
+It uses the algebraic tetrad $(\eta^{-1}g)^{1/2}$, both spin
+connections by partial trace, and the series inverse \eqref{transform}.
+The other solves independently using exterior differentiation and
+a parallel coframe with internal metric
+$\operatorname{diag}(1,-1,-1,1)/2$. If its coframe coefficients are
+$E_i$ and the internal metric is $D_0$, radial parallelism makes
+$E^{\mathsf T}D_0 E_{\rm Euler}$ symmetric. Consequently
+\[
+ E_0^{\mathsf T}D_0 E_n
+ =\tfrac12 h_n-\sum_{j=1}^{n-1}\tfrac jn
+ E_{n-j}^{\mathsf T}D_0 E_j .
+\]
+The Cartan curvature supplies $K$ directly for the two fundamental
+Jacobi solutions, independently of the inverse-metric series method.
+
+Both calculations check all Ricci coefficients through degree four,
+algebraic Bianchi through four and differential Bianchi through three.
+They recover the scalar inverse with leading normalization, and
+reconstruct the mixed tensor by subtracting the two separate
+single-sector degree-four solutions. In addition the coordinate program checks
+\eqref{pol} and its Ricci defect on all 25 products of the fourth
+powers with slopes $-2,-1,0,1,2$ on each side, a basis by Vandermonde
+invertibility. The Cartan program inverts the two scalar rows by
+successively solving for the trace-free tidal coefficients. Indeed
+$K_{n-2}$ enters $T_n$ with multiplier $2/(n(n-1)(n+1))$ by the two
+Jacobi recursions. It also compares the entire scalar truncation
+through total degree ten for two different lifts, separating them
+at degree eleven. The tests use exact rationals.
+They verify finite identities, not the universal quantifiers in the
+proofs. In particular the degree-six polynomial by itself is not
+asserted to be a vacuum metric away from the origin. Finite analytic
+realization concerns a completion.
+
+\section{Scope}
+The marked splitting, central frame, choice of scale and use of both
+rulings are substantive. The determinant cannot distinguish the
+reciprocal family, which generally changes the two scalar Weyl
+invariants. Removing the marking, handling the exceptional
+divisibility locus, and estimating the convergence radius for general
+infinite data are separate inverse problems. The construction is a
+local classical reconstruction from infinitesimal ambitwistor
+incidence. It supplies no global twistor space and identifies no
+jet degree here with a formal neighborhood order in conformal gravity.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{pen} R. Penrose, Nonlinear gravitons and curved twistor theory,
+\emph{Gen. Relativ. Gravit.} \textbf{7} (1976), 31--52.
+\bibitem{lebrun} C. LeBrun, Spaces of complex null geodesics in
+complex-Riemannian geometry, \emph{Trans. Amer. Math. Soc.}
+\textbf{278} (1983), 209--231.
+\bibitem{at} I. M. Anderson and C. G. Torre,
+Classification of local generalized symmetries for the vacuum Einstein
+equations, \emph{Commun. Math. Phys.} \textbf{176} (1996), 479--539.
+\href{https://arxiv.org/abs/gr-qc/9404030}{arXiv:gr-qc/9404030}.
+\bibitem{jac} A. Bautista, A. Ibort and J. Lafuente,
+On the classification of Jacobi curves and their conformal curvatures,
+\href{https://arxiv.org/abs/2509.15679}{arXiv:2509.15679} (2025).
+\bibitem{ist} L. Isthmus, A projective twistor correspondence for local
+analytic Einstein germs, preprint,
+\href{https://hexagonmath.org/pdf/2611.00123v2}{Hexagon 2611.00123v2}.
+\end{thebibliography}
+\end{document}

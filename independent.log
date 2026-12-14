@@ -1,0 +1,9 @@
+Cartan degree 2
+Cartan degree 3
+Cartan degree 4
+Cartan degree 5
+Cartan degree 6
+I J Delta 9 0 729
+I J Delta 18 0 5832
+gradient determinant -472392/25
+PASS 374 checks, rejected 16 ['torsion', 'first Bianchi', 'second Bianchi', 'reflected root', 'rank one damage', 'damaged cubic row', 'damaged quartic row', 'wrong charge', 'delete mixed Jacobi term', 'swap Weyl sign', 'wrong affine normalization', 'drop Jacobi curvature gradient', 'uncoupled graph', 'opposite quartic', 'zero quartic', 'remove only mixed piece']
